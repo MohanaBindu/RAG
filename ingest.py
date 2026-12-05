@@ -6,7 +6,7 @@ import os
 
 PDF_PATH = "data/document.pdf"
 DB_DIR = "chroma_db"
-CHUNK_SIZE = 2000        # characters per chunk
+CHUNK_SIZE = 500        # characters per chunk
 CHUNK_OVERLAP = 100     # characters shared between chunks
 
 def load_pdf(path):
@@ -30,7 +30,6 @@ def chunk_text(pages, size=CHUNK_SIZE, overlap=CHUNK_OVERLAP):
             if chunk:
                 chunks.append({"text": chunk, "page": page["page"]})
             start += size - overlap
-    print(f"chunks:{chunks}")
     return chunks
 
 def main():
